@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no,email=no,address=no">
+  <title>职业方向深度分析与规划</title>
+  <style>
+    :root {
+      --bg: #fff7f2;
+      --paper: #ffffff;
+      --ink: #25212a;
+      --muted: #756d7c;
+      --soft: #fff0e7;
+      --line: rgba(65, 42, 55, 0.10);
+      --accent: #ff6b8f;
+      --accent-2: #ff9f6e;
+      --accent-3: #7b61ff;
+      --green: #20b486;
+      --shadow: 0 14px 40px rgba(101, 65, 82, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.72;
+      background:
+        radial-gradient(circle at 14% -6%, rgba(255, 107, 143, 0.30), transparent 28%),
+        radial-gradient(circle at 102% 8%, rgba(123, 97, 255, 0.20), transparent 24%),
+        linear-gradient(180deg, #fff7f2 0%, #fff 46%, #fff8f1 100%);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .page {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      padding: 28px 22px 24px;
+      border-radius: 30px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(37, 33, 42, 0.88), rgba(72, 40, 65, 0.76)),
+        linear-gradient(135deg, var(--accent), var(--accent-3));
+      box-shadow: var(--shadow);
+    }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 190px;
+      height: 190px;
+      right: -60px;
+      top: -58px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.02) 68%);
+    }
+    .hero::after {
+      width: 210px;
+      height: 210px;
+      left: -86px;
+      bottom: -112px;
+      background: radial-gradient(circle, rgba(255, 159, 110, 0.42), rgba(255, 159, 110, 0) 66%);
+    }
+    .hero-art {
+      position: absolute;
+      right: -8px;
+      bottom: -10px;
+      width: 210px;
+      height: 210px;
+      opacity: .92;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+      z-index: 1;
+      margin: 0 0 18px;
+      padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+      color: rgba(255,255,255,.88);
+      font-size: 12px;
+      letter-spacing: .06em;
+      background: rgba(255,255,255,.10);
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ffd166;
+      box-shadow: 0 0 0 5px rgba(255, 209, 102, .16);
+    }
+    .for-name {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      margin: 0 0 10px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: #2b1d2a;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      background: rgba(255, 255, 255, .82);
+      box-shadow: 0 10px 28px rgba(0,0,0,.10);
+    }
+    .for-name::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      max-width: 12em;
+      font-size: clamp(30px, 9vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+    .lead {
+      position: relative;
+      z-index: 1;
+      max-width: 28em;
+      margin: 18px 0 0;
+      color: rgba(255,255,255,.88);
+      font-size: 15px;
+    }
+    .lead strong { color: #fff; }
+
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      color: var(--ink);
+      text-decoration: none;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 8px 26px rgba(88, 62, 74, .07);
+    }
+    .toc b {
+      display: grid;
+      place-items: center;
+      flex: 0 0 25px;
+      height: 25px;
+      border-radius: 9px;
+      color: #fff;
+      font-size: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .toc span { font-size: 13px; font-weight: 700; }
+
+    section {
+      margin: 16px 0;
+      padding: 20px 17px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.86);
+      box-shadow: 0 10px 32px rgba(94, 62, 78, .08);
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 24px rgba(255, 107, 143, .22);
+    }
+    h3 {
+      margin: 18px 0 9px;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+    p { margin: 10px 0; }
+    strong { color: #111; }
+
+    .quote {
+      position: relative;
+      margin: 14px 0 0;
+      padding: 15px 15px 15px 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,107,143,.10), rgba(255,159,110,.08));
+    }
+
+    .grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .asset-card,
+    .action-card,
+    .content-card,
+    .path-card,
+    .mind-card {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .asset-card b,
+    .action-card b,
+    .content-card b,
+    .path-card b,
+    .mind-card b { display: block; margin-bottom: 4px; }
+    .asset-card small,
+    .action-card small,
+    .content-card small,
+    .path-card small,
+    .mind-card small { color: var(--muted); font-size: 13px; }
+
+    .asset-card {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .mini-icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      color: var(--accent);
+      background: var(--soft);
+    }
+
+    .strategy {
+      counter-reset: layer;
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .layer {
+      position: relative;
+      padding: 15px 14px 15px 54px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    .layer::before {
+      counter-increment: layer;
+      content: counter(layer);
+      position: absolute;
+      left: 14px;
+      top: 15px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-3), var(--accent));
+    }
+    .layer h3 { margin-top: 0; }
+
+    ul, ol { padding-left: 1.25em; margin: 8px 0; }
+    li { margin: 6px 0; }
+    li::marker { color: var(--accent); font-weight: 700; }
+
+    .table-wrap {
+      margin: 12px -2px 2px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      min-width: 560px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 12px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: #4f4655;
+      font-size: 13px;
+      background: #fff5ef;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      margin: 2px 4px 2px 0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #7a3450;
+      font-size: 12px;
+      font-weight: 700;
+      background: #ffe9ef;
+    }
+
+    .persona {
+      margin: 13px 0;
+      padding: 18px;
+      border-radius: 20px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b8f, #7b61ff);
+    }
+    .persona .formula {
+      display: block;
+      margin-top: 6px;
+      font-size: 25px;
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .content-grid { display: grid; gap: 12px; margin-top: 12px; }
+    .content-card { position: relative; overflow: hidden; }
+    .content-card::after {
+      content: attr(data-ratio);
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--accent);
+    }
+    .content-card ul { margin-top: 10px; }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin: 14px 0 2px;
+    }
+    .time-item {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .time-item b {
+      display: inline-flex;
+      justify-content: center;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .time-item div {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .flow {
+      margin: 14px 0 2px;
+      padding: 15px;
+      border-radius: 18px;
+      background: #211c2b;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.85;
+      overflow-x: auto;
+    }
+    .flow span { color: #ffd166; }
+
+    .actions {
+      counter-reset: action;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .action-card {
+      position: relative;
+      padding-left: 52px;
+    }
+    .action-card::before {
+      counter-increment: action;
+      content: counter(action);
+      position: absolute;
+      left: 14px;
+      top: 15px;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 900;
+      background: var(--green);
+    }
+
+    .footer-note {
+      margin: 18px 0 0;
+      padding: 18px;
+      border-radius: 24px;
+      color: #fff;
+      background: linear-gradient(135deg, #25212a, #49334f);
+      box-shadow: var(--shadow);
+    }
+    .footer-note b { color: #fff; }
+
+    @media (min-width: 640px) {
+      .page { padding-top: 28px; }
+      section { padding: 24px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .content-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 390px) {
+      .toc { grid-template-columns: 1fr; }
+      .hero { padding: 24px 18px; }
+      .hero-art { width: 172px; height: 172px; opacity: .74; }
+      .time-item { grid-template-columns: 68px 1fr; gap: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <svg class="hero-art" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <circle cx="120" cy="120" r="96" fill="url(#g1)" opacity=".32"/>
+        <path d="M75 78c21-31 70-31 91 1 17 26 7 61-23 78l-21 12-20-12c-31-17-42-53-27-79Z" fill="rgba(255,255,255,.18)"/>
+        <path d="M64 146c21-24 44-36 70-36 20 0 35 7 47 21" stroke="rgba(255,255,255,.78)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M84 99l-24 24M180 84l-25 25" stroke="#FFD166" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="123" cy="86" r="20" fill="rgba(255,255,255,.72)"/>
+        <rect x="78" y="128" width="83" height="54" rx="18" fill="rgba(255,255,255,.24)" stroke="rgba(255,255,255,.66)" stroke-width="4"/>
+        <circle cx="120" cy="155" r="17" fill="rgba(255,255,255,.60)"/>
+        <circle cx="120" cy="155" r="8" fill="#7B61FF"/>
+        <defs>
+          <radialGradient id="g1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(88 64) rotate(55) scale(152)">
+            <stop stop-color="#fff"/>
+            <stop offset="1" stop-color="#FF9F6E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <p class="eyebrow"><span></span>AI CUSTOM PLAN · FOR YUXIN</p>
+      <p class="for-name">雨新的专属规划</p>
+      <h1>雨新，先别焦虑，看看这份职业方向梳理</h1>
+      <p class="lead">这是一份为<strong>雨新</strong>定制的 AI 职业规划：基于她的摄影经验、健身优势、审美能力和北京朝阳区的资源环境，把当下的焦虑拆成可执行的路径。结论先行：<strong>“健身女摄”自媒体方向合理且可行</strong>。它是目前选项中天花板最高、启动成本最低的一条路，但更适合搭配“短期生存 + 中期增长”的组合策略。</p>
+    </header>
+
+    <nav class="toc" aria-label="页面目录">
+      <a href="#assets"><b>01</b><span>核心资产</span></a>
+      <a href="#strategy"><b>02</b><span>组合打法</span></a>
+      <a href="#media"><b>03</b><span>自媒体规划</span></a>
+      <a href="#actions"><b>04</b><span>行动清单</span></a>
+    </nav>
+
+    <section id="assets">
+      <h2 class="section-title"><span class="icon">✦</span>一、你的核心资产盘点</h2>
+      <p>先别焦虑，你手里的牌比你以为的要好。你缺的不是能力，而是<strong>稳定现金流</strong>和<strong>流量入口</strong>。</p>
+      <div class="grid">
+        <div class="asset-card"><span class="mini-icon">📷</span><div><b>专业摄影技术</b><small>有实战经验，开过工作室，能独立完成拍摄全流程。</small></div></div>
+        <div class="asset-card"><span class="mini-icon">💪</span><div><b>健身好身材</b><small>天然的内容素材，也是清晰的人设记忆点。</small></div></div>
+        <div class="asset-card"><span class="mini-icon">🎨</span><div><b>视觉审美</b><small>摄影师的构图、调色能力可迁移到短视频和图文内容。</small></div></div>
+        <div class="asset-card"><span class="mini-icon">📍</span><div><b>北京朝阳区位置</b><small>客户密度高，健身和摄影需求旺盛。</small></div></div>
+        <div class="asset-card"><span class="mini-icon">🚀</span><div><b>创业经验</b><small>具备独立接单、客户沟通、商业运营的底子。</small></div></div>
+      </div>
+    </section>
+
+    <section id="strategy">
+      <h2 class="section-title"><span class="icon">⌁</span>二、综合职业方案：组合打法</h2>
+      <div class="strategy">
+        <article class="layer">
+          <h3>第一层：立刻止血</h3>
+          <p><span class="tag">本周就做</span><span class="tag">目标月入补到 8000-10000</span></p>
+          <p><strong>1. 摄影接单渠道拓宽</strong></p>
+          <ul>
+            <li>闲鱼、小红书、大众点评同时挂摄影服务，标题写：“朝阳区约拍｜健身写真/形象照/证件照”。</li>
+            <li>在美团搜索附近健身房，主动谈合作：帮教练或学员拍健身写真，采用分成或固定费。</li>
+            <li>朋友圈发 3-5 组作品，配文“限时体验价”，激活老客户转介绍。</li>
+            <li>推出“轻量约拍”套餐：30 分钟 / 15 张精修 / 299-499 元，降低决策门槛，提高频次。</li>
+          </ul>
+          <p><strong>2. 摄影技能的降维变现</strong></p>
+          <ul>
+            <li><strong>证件照 / 形象照：</strong>刚需、高频、标准化。找共享办公空间合作，一天拍 10 人，单价 50-100 元也有 500-1000 元。</li>
+            <li><strong>商家图片拍摄：</strong>餐饮菜品图、服装上新图、美甲美睫作品图，在朝阳区扫街谈，单次 300-800 元。</li>
+            <li><strong>修图 / 后期外包：</strong>加入摄影师交流群，接其他摄影师溢出的修图单，一张图 10-30 元。</li>
+          </ul>
+        </article>
+
+        <article class="layer">
+          <h3>第二层：中期主力</h3>
+          <p><span class="tag">3-6 个月建立</span><span class="tag">目标月入 1.5-3 万</span></p>
+          <p>主线就是<strong>“健身女摄”自媒体路线</strong>：用内容放大个人差异化，并为约拍、广告、课程和活动建立入口。</p>
+        </article>
+
+        <article class="layer">
+          <h3>第三层：备选方案</h3>
+          <p>如果自媒体起步慢，可以并行保底。下面这些方向都比送外卖更贴近你的核心资产。</p>
+          <div class="table-wrap" role="region" aria-label="备选方案表格" tabindex="0">
+            <table>
+              <thead><tr><th>方向</th><th>可行性</th><th>月收入预期</th><th>说明</th></tr></thead>
+              <tbody>
+                <tr><td>健身房兼职私教 / 团课教练</td><td>高</td><td>3000-6000</td><td>身材好、有毅力，考个 CBBA 或 ACE 认证即可，很多健身房缺女教练。</td></tr>
+                <tr><td>短视频代拍代剪</td><td>高</td><td>5000-10000</td><td>帮本地商家拍短视频 / 探店内容，你有设备和技术。</td></tr>
+                <tr><td>摄影助理 / 兼职摄影师</td><td>中</td><td>3000-5000</td><td>加入大型影楼或摄影平台做兼职，稳定但天花板低。</td></tr>
+                <tr><td>电商模特</td><td>中</td><td>按次 200-500</td><td>身材好且懂镜头，可在 1688 找档口老板或服装品牌。</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="quote"><strong>送外卖不建议作为首选：</strong>时薪低、体力消耗大，并且与你的核心技能完全不相关，只适合极端情况下短期过渡。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="media">
+      <h2 class="section-title"><span class="icon">◎</span>三、“健身女摄”自媒体详细规划</h2>
+
+      <h3>3.1 定位精准化</h3>
+      <div class="persona">
+        人设公式
+        <span class="formula">健身女生 + 摄影师 = 会拍照的健身女孩</span>
+      </div>
+      <ul>
+        <li><strong>差异化：</strong>市面上健身博主不会拍照，摄影博主不健身。你两者兼备。</li>
+        <li><strong>记忆点：</strong>不是教健身，也不是单纯教摄影，而是“用摄影师的眼光展示健身女生的美”。</li>
+        <li><strong>目标粉丝：</strong>想拍健身写真的女生、想学拍照的健身爱好者、喜欢看好身材的男性用户。</li>
+        <li><strong>昵称建议：</strong>XX（你的名字）｜健身女摄 / 练出好身材的摄影师。</li>
+      </ul>
+
+      <h3>3.2 内容规划：前 30 天冷启动</h3>
+      <div class="content-grid">
+        <article class="content-card" data-ratio="50%">
+          <b>A 类：引流爆款</b>
+          <small>用视觉冲击和可复制技巧吸引关注。</small>
+          <ul>
+            <li>健身女生怎么拍出高级感。</li>
+            <li>用一面镜子拍出高级感。</li>
+            <li>练了 3 年的身材，终于自己给自己拍了一组大片。</li>
+            <li>健身前后对比照。</li>
+          </ul>
+        </article>
+        <article class="content-card" data-ratio="30%">
+          <b>B 类：信任建立</b>
+          <small>让用户相信你真的能拍好。</small>
+          <ul>
+            <li>客户约拍花絮 / 成片对比。</li>
+            <li>帮健身教练拍照的真实反馈。</li>
+            <li>拍摄过程揭秘：布光、引导动作。</li>
+          </ul>
+        </article>
+        <article class="content-card" data-ratio="20%">
+          <b>C 类：转化钩子</b>
+          <small>把流量导向咨询和预约。</small>
+          <ul>
+            <li>北京约拍一组健身写真要多少钱。</li>
+            <li>私信预约档期。</li>
+            <li>作品合集 + 价格区间。</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3>3.3 发布节奏</h3>
+      <div class="timeline">
+        <div class="time-item"><b>第 1 周</b><div>每天发 1 条笔记，测试哪类内容有反馈，同时完善主页：头像、简介、置顶笔记。</div></div>
+        <div class="time-item"><b>第 2-4 周</b><div>每天 1-2 条，固定发布时间，建议晚 7-9 点，持续保持活跃度。</div></div>
+        <div class="time-item"><b>第 2 个月</b><div>根据数据表现，加大爆款类内容投入，开始在评论区和私信里引导加微信。</div></div>
+      </div>
+
+      <h3>3.4 变现路径：由近到远</h3>
+      <div class="flow" aria-label="变现路径">
+        <span>第 1 个月</span>：小红书引流 → 私信约拍 → 补充摄影收入<br>
+        <span>第 2-3 个月</span>：粉丝破 3000 → 开通蒲公英接广告 → 约拍单量上升<br>
+        <span>第 4-6 个月</span>：粉丝破 1 万 → 品牌合作 / 线上课程 / 线下粉丝约拍日
+      </div>
+
+      <h3>3.5 启动成本几乎为零</h3>
+      <p>你已经有：相机、健身习惯、修图技能。你只需要：一个小红书账号 + 每天 1-2 小时内容制作时间。</p>
+    </section>
+
+    <section id="actions">
+      <h2 class="section-title"><span class="icon">✓</span>四、立刻可以做的行动清单</h2>
+      <div class="actions">
+        <div class="action-card"><b>今天</b><small>注册或优化小红书账号，写好简介，选 3-5 张最好的健身摄影作品发第一条笔记。</small></div>
+        <div class="action-card"><b>本周</b><small>闲鱼上架摄影服务，大众点评注册商户，朋友圈发作品 + 限时体验价。</small></div>
+        <div class="action-card"><b>本周</b><small>找附近 2-3 家健身房，谈“免费帮教练拍一组照片”换合作或转介绍。</small></div>
+        <div class="action-card"><b>两周内</b><small>积累 5 条以上小红书笔记，观察数据，找到爆款方向。</small></div>
+        <div class="action-card"><b>一个月内</b><small>评估自媒体增长速度，决定是否需要并行考健身教练证。</small></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title"><span class="icon">♥</span>五、心态层面</h2>
+      <div class="grid">
+        <div class="mind-card"><b>你有复利资产</b><small>二十多岁，有摄影一技之长，有身体资本，也有大城市的地理优势。</small></div>
+        <div class="mind-card"><b>创业失败不是终点</b><small>那段经历让你具备独立运营能力，这比很多人强。</small></div>
+        <div class="mind-card"><b>别用学历否定自己</b><small>摄影和自媒体领域更看作品，作品能直接替你说话。</small></div>
+        <div class="mind-card"><b>守住底线</b><small>出卖身体是下下策，而且一旦开始很难回头。你现在远没有到那一步。</small></div>
+      </div>
+      <div class="footer-note">
+        <b>最后一句：</b>你真正需要的不是一份新工作，而是把现有技能的变现效率提上去。自媒体是放大器，接单渠道拓宽是稳定器。两条腿走路，3 个月内收入完全有机会回到 1 万以上。先动起来，今天就发第一条小红书。
+      </div>
+    </section>
+  </main>
+</body>
+</html>
